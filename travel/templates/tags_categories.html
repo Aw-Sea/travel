@@ -1,0 +1,29 @@
+<!-- Категории -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Категории</h5>
+        <ul class="list-group list-group-flush">
+            {% for category in categories %}
+                <li class="list-group-item">
+                    <a href="{% url 'blog:by_category' category.slug %}" class="text-decoration-none">
+                        <i class="bi bi-folder"></i> {{ category.name }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+<!-- Теги -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Теги</h5>
+        <div class="d-flex flex-wrap gap-2">
+            {% for tag in tags %}
+                <a href="{% url 'blog:by_tag' tag.slug %}" class="btn btn-outline-primary btn-sm">
+                    {{ tag.name }}
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>

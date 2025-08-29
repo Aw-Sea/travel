@@ -1,0 +1,49 @@
+
+
+body {
+    background-color: #1B263B !important;
+    color: #ffffff !important;
+}
+
+.bg-light-new {
+background-color: #0D1B2A !important;
+color: #E0E1DD !important;
+}
+
+.bg-light-new a {
+color: #E0E1DD !important;
+}
+
+.bg-light-new a:hover {
+color: #778DA9 !important;
+}
+
+.bg-light-new button {
+color: #E0E1DD !important;
+}
+
+main {
+   background-color: #e0e1dd;
+   color: #1b263b;
+   }
+/* Светлые иконки */
+/* Темная тема */
+.theme-log {
+
+    color: #f8f9fa;
+}
+
+.theme-log .card-log {
+    background-color: #0d1b2a;
+    color: #f8f9fa;
+}
+
+.theme-log .btn-outline-log {
+    color: #f8f9fa;
+    border-color: #f8f9fa;
+}
+
+.theme-log .btn-outline-log:hover {
+    background-color: #f8f9fa;
+    color: #212529;
+}

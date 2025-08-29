@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<section>
+    <main class="mt-5 mb-5">
+        <div class="container">
+            <h2>Мои закладки</h2>
+            <div class="row">
+                {% for post in bookmarked_posts %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ post.title }}</h5>
+                                <p class="card-text">{{ post.content|truncatewords:20 }}</p>
+                                                                                           <a class="btn btn-primary rounded-pill btn-md my-2"
+                                                           href="{% url 'blog:post' post.slug %}">Читать</a>
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p>У вас пока нет закладок.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+</section>
+{% endblock %}l>

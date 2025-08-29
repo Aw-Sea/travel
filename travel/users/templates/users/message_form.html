@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="vh-100 d-flex align-items-center justify-content-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+                <div class="card shadow-lg">
+                    <div class="card-body p-5">
+                        <h2 class="text-center mb-4">Отправить сообщение</h2>
+                        <form action="" method="POST" class="needs-validation" novalidate>
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <div class="text-center">
+                                    <a href="{% url 'user-profile' recipient.username %}" class="text-decoration-none">
+                                        <i class="fa fa-arrow-circle-left mr-icon"></i> Вернуться в профиль
+                                    </a>
+                                </div>
+                            </div>
+                            {% if request.user.is_authenticated == False %}
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="name" name="name" placeholder="Ваше имя" required>
+                                    <label for="name">{{ form.name.label }}</label>
+                                    <div class="invalid-feedback">
+                                        Пожалуйста, введите ваше имя.
+                                    </div>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="email" class="form-control" id="email" name="email" placeholder="Ваш email" required>
+                                    <label for="email">{{ form.email.label }}</label>
+                                    <div class="invalid-feedback">
+                                        Пожалуйста, введите ваш email.
+                                    </div>
+                                </div>
+                            {% endif %}
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="subject" name="subject" placeholder="Тема сообщения" required>
+                                <label for="subject">{{ form.subject.label }}</label>
+                                <div class="invalid-feedback">
+                                    Пожалуйста, введите тему сообщения.
+                                </div>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <textarea class="form-control" id="body" name="body" placeholder="Текст сообщения" style="height: 150px;" required></textarea>
+                                <label for="body">{{ form.body.label }}</label>
+                                <div class="invalid-feedback">
+                                    Пожалуйста, введите текст сообщения.
+                                </div>
+                            </div>
+                            <div class="d-grid">
+                                <button class="btn btn-primary rounded-pill" type="submit">Отправить</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}

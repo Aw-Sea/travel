@@ -1,0 +1,35 @@
+{% load static %}
+<div class="socials">
+    {% if profile.vkontakte %}
+        <a href="{{ profile.vkontakte }}" target="_blank" style="text-decoration: none;">
+            <img src="{% static 'icons/vk.png' %}" alt="ВКонтакте" class="social-icon">
+        </a>
+    {% endif %}
+    {% if profile.telegram %}
+        <a href="{{ profile.telegram }}" target="_blank" style="text-decoration: none;">
+            <img src="{% static 'icons/telegram.png' %}" alt="Telegram" class="social-icon">
+        </a>
+    {% endif %}
+    {% if profile.whatsapp %}
+        <a href="{{ profile.whatsapp }}" target="_blank" style="text-decoration: none;">
+            <img src="{% static 'icons/whatsapp.png' %}" alt="WhatsApp" class="social-icon">
+        </a>
+    {% endif %}
+    {% if profile.youtube %}
+        <a href="{{ profile.youtube }}" target="_blank" style="text-decoration: none;">
+            <img src="{% static 'icons/youtube.png' %}" alt="YouTube" class="social-icon">
+        </a>
+    {% endif %}
+    {% if profile.email %}
+        <a href="mailto:{{ profile.email }}" target="_blank" style="text-decoration: none;">
+            <img src="{% static 'icons/email.png' %}" alt="Email" class="social-icon">
+        </a>
+    {% endif %}
+
+    {% if profile.website %}
+        <a href="mailto:{{ profile.website }}" target="_blank">
+            <img src="{% static 'icons/website.png' %}" alt="Email" class="social-icon">
+        </a>
+    {% endif %}
+
+</div>

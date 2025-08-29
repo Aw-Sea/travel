@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    {% if page == 'register' %}
+        <section class="vh-100 theme-log">
+            <div class="container py-5 h-100">
+                <div class="row d-flex justify-content-center align-items-center h-100">
+                    <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+                        <div class="card-log " style="border-radius: 1rem;">
+                            <div class="card-body p-5 text-center">
+                                <div class="mb-md-5 mt-md-4 pb-5">
+                                    <h2 class="fw-bold mb-2 text-uppercase">Регистрация</h2>
+                                    <p class="text-dark-50 mb-5">Пожалуйста, заполните форму для регистрации</p>
+                                    <form action="{% url 'register' %}" method="POST">
+                                        {% csrf_token %}
+                                        {% for field in form %}
+                                            <div class="form-floating mb-4">
+                                                {{ field }}
+                                                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                                            </div>
+                                            {% for error in field.errors %}
+                                                <p class="text-danger">{{ error }}</p>
+                                            {% endfor %}
+                                        {% endfor %}
+                                        <button class="btn btn-outline-log btn-lg px-5" type="submit">Создать аккаунт</button>
+                                    </form>
+                                </div>
+                                <div>
+                                    <p class="mb-0">
+                                        Уже есть аккаунт? <a href="{% url 'login' %}" class="text-dark-50 fw-bold">Войти</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    {% else %}
+        <section class="vh-100 theme-log">
+            <div class="container py-5 h-100">
+                <div class="row d-flex justify-content-center align-items-center h-100">
+                    <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+                        <div class="card-log " style="border-radius: 1rem;">
+                            <div class="card-body p-5 text-center">
+                                <div class="mb-md-5 mt-md-4 pb-5">
+                                    <h2 class="fw-bold mb-2 text-uppercase">Вход</h2>
+                                    <p class="text-dark-50 mb-5">Пожалуйста, введите ваши данные</p>
+                                    <form action="{% url 'login' %}" method="POST">
+                                        {% csrf_token %}
+                                        <div class="form-floating mb-4">
+                                            <input type="text" name="username" class="form-control" id="username" placeholder="Логин">
+                                            <label for="username" class="form-label">Логин</label>
+                                        </div>
+                                        <div class="form-floating mb-4">
+                                            <input type="password" name="password" class="form-control" id="password" placeholder="Пароль">
+                                            <label for="password" class="form-label">Пароль</label>
+                                        </div>
+                                        <button class="btn btn-outline-log btn-lg px-5" type="submit">Войти</button>
+                                    </form>
+                                </div>
+                                <div>
+                                    <p class="mb-0">
+                                        Нет аккаунта? <a href="{% url 'register' %}" class="text-dark-50 fw-bold">Зарегистрироваться</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    {% endif %}
+{% endblock content %}

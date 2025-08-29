@@ -1,0 +1,90 @@
+{% load static %}
+
+<div class="card-footer text-muted d-flex justify-content-between align-items-center w-100">
+    <div class="author-info d-flex align-items-center">
+        <div class="blog-image me-2">
+            <img src="{{ post.owner.image.url }}" alt="profile" class="img-fluid rounded-circle" style="width: 50px; height: 50px;">
+        </div>
+        <p class="card-text mb-0"><a href="{% url 'user-profile' post.owner.username %}" class="text-primary">{{ post.owner.name }}</a></p>
+    </div>
+
+    <div class="text-center">
+        {% for tag in post.tags.all %}
+             <a href="{% url 'blog:by_tag' tag.slug %}" class="badge rounded-pill text-400 pill-bg dark-tag"> {{ tag.name }}</a>
+        {% endfor %}
+    </div>
+
+    <div class="text-end d-flex align-items-center">
+        <ul class="list-unstyled list-inline mb-0">
+            <li class="list-inline-item">
+                {% if user in post.likes.all %}
+                    <form action="{% url 'blog:like_post' post.id %}"
+                          method="post"
+                          name="dislike"
+                          id="dislikeform">
+                        {% csrf_token %}
+                        <button type='submit'
+                                name='dislike'
+                                value="{{ post.id }}"
+                                class="btn btn-link p-0 mt-0" style="text-decoration: none;">
+                            <i class="bi bi-heart-fill text-danger"></i>
+                            <span class="text-muted" >  {{ post.number_of_likes }}</span>
+                        </button>
+                    </form>
+                {% else %}
+                    <form action="{% url 'blog:like_post' post.id %}"
+                          method="post"
+                          name="like"
+                          id="likeform">
+                        {% csrf_token %}
+                        <button type='submit'
+                                name='like'
+                                value="{{ post.id }}"
+                                class="btn btn-link p-0 mt-0" style="text-decoration: none;">
+                            <i class="bi bi-heart"></i>
+                            <span class="text-muted">{{ post.number_of_likes }}</span>
+                        </button>
+                    </form>
+                {% endif %}
+            </li>
+            <li class="list-inline-item">
+                {% if user in post.bookmarks.all %}
+                    <form action="{% url 'blog:bookmark_post' post.id %}"
+                          method="post"
+                          name="remove"
+                          id="remove">
+                        {% csrf_token %}
+                        <button type='submit'
+                                name='remove'
+                                value="{{ post.id }}"
+                                class="btn btn-link p-0 mt-0" style="text-decoration: none;">
+                            <i class="bi bi-bookmark-fill text-primary" ></i>
+                            <span class="text-muted">{{ post.number_of_bookmarks }}</span>
+                        </button>
+                    </form>
+                {% else %}
+                    <form action="{% url 'blog:bookmark_post' post.id %}"
+                          method="post"
+                          name="add"
+                          id="add">
+                        {% csrf_token %}
+                        <button type='submit'
+                                name='add'
+                                value="{{ post.id }}"
+                                class="btn btn-link p-0 mt-0" style="text-decoration: none;">
+                            <i class="bi bi-bookmark"></i>
+                            <span class="text-muted">{{ post.number_of_bookmarks }}</span>
+                        </button>
+                    </form>
+                {% endif %}
+            </li>
+        </ul>
+        {% if post.number_of_comments %}
+            <a class="text-decoration-none ms-3"
+               href="{% url 'blog:post' post.slug %}#comments">Комментарии: {{ post.number_of_comments }}</a>
+        {% else %}
+            <a class="text-decoration-none ms-3"
+               href="{% url 'blog:post' post.slug %}">Комментировать</a>
+        {% endif %}
+    </div>
+</div>

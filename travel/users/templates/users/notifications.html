@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+{% load notifications_tags %}
+{% notifications_unread as unread_count %}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Ваши уведомления</h2>
+
+    {% if unread_count %}
+        <ul class="list-group">
+            {% for notification in user.notifications.unread %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>
+                            {% if notification.target %}
+                                <a href="{{ notification.target.get_absolute_url }}">{{ notification.verb }}</a>
+                            {% else %}
+                                {{ notification.verb }}
+                            {% endif %}
+                        </strong><br>
+                        <small>{{ notification.timestamp }}</small>
+                    </div>
+                    <span class="badge badge-primary badge-pill">New</span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-muted">Нет новых уведомлений.</p>
+    {% endif %}
+</div>
+
+{% endblock content %}

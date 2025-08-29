@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section>
+    <main>
+        <div class="text-center">
+            <h5>Сообщение не найдено</h5>
+            <p>К сожалению, сообщение с указанным идентификатором не найдено или у вас нет доступа к нему.</p>
+            <div class="text-center mt-3">
+                <a href="{% url 'inbox' %}" style="text-decoration: none;">
+                    <i class="uil uil-arrow-circle-left" style="padding: 0.3rem; font-size: 25px"></i>Вернуться во входящие</a>
+            </div>
+        </div>
+    </main>
+</section>
+{% endblock content %}

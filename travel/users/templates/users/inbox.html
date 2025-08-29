@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section>
+    <main>
+        <div class="text-center">
+            <ul class="nav nav-tabs" id="messageTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="inbox-tab" data-bs-toggle="tab" data-bs-target="#inbox" type="button" role="tab" aria-controls="inbox" aria-selected="true">Входящие</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="sent-tab" data-bs-toggle="tab" data-bs-target="#sent" type="button" role="tab" aria-controls="sent" aria-selected="false">Отправленные</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="messageTabsContent">
+                <!-- Входящие сообщения -->
+                <div class="tab-pane fade show active" id="inbox" role="tabpanel" aria-labelledby="inbox-tab">
+                    <h5> Новые сообщения: <span>{{ unreadCount }}</span> </h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="text-primary">Статус</th>
+                                    <th scope="col" class="text-primary">Никнейм</th>
+                                    <th scope="col" class="text-primary">Имя отправителя</th>
+                                    <th scope="col" class="text-primary">Тема</th>
+                                    <th scope="col" class="text-primary">Дата</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for message in messageRequests %}
+                                    <tr style="transform: rotate(0);">
+                                        {% if message.is_read == False %}
+                                            <th scope="row">
+                                                <i style="font-size: 15px"></i>
+                                                <a class="text-decoration-none stretched-link" href="{% url 'viewMessage' message.id %}">не прочитано</a>
+                                            </th>
+                                            <td class="text-success fw-bold">{{ message.sender }}</td>
+                                            <td class="text-success fw-bold">{{ message.name }}</td>
+                                            <td class="text-success fw-bold"><a href="{% url 'viewMessage' message.id %}">{{ message.subject }}</a></td>
+                                            <td class="text-success fw-bold">{{ message.created }}</td>
+                                        {% else %}
+                                            <th scope="row">
+                                                <i style="font-size: 15px"></i><a href="{% url 'viewMessage' message.id %}">прочитано</a>
+                                            </th>
+                                            <td class="text-600 fw-bold">{{ message.sender }}</td>
+                                            <td class="text-600 fw-bold">{{ message.name }}</td>
+                                            <td class="text-600 fw-bold"><a href="{% url 'viewMessage' message.id %}">{{ message.subject }}</a></td>
+                                            <td class="text-600 fw-bold">{{ message.created }}</td>
+                                        {% endif %}
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Отправленные сообщения -->
+                <div class="tab-pane fade" id="sent" role="tabpanel" aria-labelledby="sent-tab">
+                    <h5> Отправленные сообщения </h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="text-primary">Никнейм</th>
+                                    <th scope="col" class="text-primary">Имя получателя</th>
+                                    <th scope="col" class="text-primary">Тема</th>
+                                    <th scope="col" class="text-primary">Дата</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for message in sentMessages %}
+                                    <tr style="transform: rotate(0);">
+                                        <td class="text-600 fw-bold">{{ message.recipient }}</td>
+                                        <td class="text-600 fw-bold">{{ message.name }}</td>
+                                        <td class="text-600 fw-bold"><a href="{% url 'viewMessage' message.id %}">{{ message.subject }}</a></td>
+                                        <td class="text-600 fw-bold">{{ message.created }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="{% url 'account' %}" style="text-decoration: none;">
+                    <i class="uil uil-arrow-circle-left" style="padding: 0.3rem; font-size: 25px"></i>Вернуться в профиль</a>
+            </div>
+        </div>
+    </main>
+</section>
+{% endblock content %}

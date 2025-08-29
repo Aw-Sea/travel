@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="mt-5 mb-5">
+    <div class="container">
+        <div class="row">
+            <!-- Окошко профиля -->
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="profile-image mb-3">
+                            <img src="{{ profile.image.url }}" alt="profile" class="rounded-circle img-fluid" style="max-width: 100px;">
+                        </div>
+                        <h5 class="card-title">{{ profile.name }}</h5>
+                        <div class="profile_button mt-3">
+                            <a href="{% url 'blog:create-post' %}" class="btn btn-primary btn-sm">Новая запись</a>
+                            <a href="{% url 'blog:bookmarks' %}" class="btn btn-secondary btn-sm">Избранное</a>
+                        </div>
+                        <hr>
+                        <div class="text-center">{% include 'socials.html' %}</div>
+                        {% include 'tags_categories.html' %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Окошко постов -->
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h6 class="card-title mb-4">Мои записи</h6>
+                        {% for post in posts %}
+                        <div class="post mb-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a href="{% url 'blog:by_category' post.category.slug %}"> <span class="badge bg-secondary">{{ post.category }}</span></a>
+                                <div>
+                                    <a class="icon-item text-muted" href="{% url 'blog:update-post' post.id %}" style="text-decoration: none;"> <i class="bi bi-pencil"></i> </a>
+                                    <a class="icon-item text-muted" href="{% url 'blog:delete-post' post.id %}" style="text-decoration: none;"> <i class="bi bi-trash"></i> </a>
+                                </div>
+                            </div>
+                            <h5 class="card-title text-400 mt-2">{{ post.title }}</h5>
+                            <p class="card-text text-400">{{ post.text|truncatewords:"50"|safe }}</p>
+                            <div class="text-end">
+                                <a href="{% url 'blog:post' post.slug %}" class="btn btn-link">Читать</a>
+                            </div>
+                            {% include 'blog/post_footer.html' %}
+                        </div>
+                        {% endfor %}
+                        <div class="my-4">{% include 'pagination.html' with queryset=posts custom_range=custom_range %}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}

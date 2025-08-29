@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="py-3">
+    <div id="results-container" class="container">
+        <main class="mt-3 mb-3">
+            <div class="row">
+                <div class="col-md-12">
+                    {% if 'friends' in request.path %}
+                        <h6 class="fw-bold fs-1 text-200 my-3">Записи друзей</h6>
+                        <!-- окошко поиска -->
+                        <div class="mb-3">
+                            <form action="{% url 'blog:friends' %}" method="get" class="input-group">
+                                <input type="text"
+                                       name="search_query"
+                                       value="{{ search_query }}"
+                                       id="formInput#search"
+                                       placeholder="Поиск по записям друзей"
+                                       aria-label="search"
+                                       class="form-control"/>
+                                <button type="submit" class="btn btn-primary">Найти</button>
+                            </form>
+                        </div>
+                    {% elif 'bookmarks' in request.path %}
+                        <h6 class="fw-bold fs-1 text-200 my-3">Избранное</h6>
+                    {% elif 'category' in request.path %}
+                        <h6 class="fw-bold fs-1 text-200 my-3">Все записи в категории <span class="text-primary">{{ category.name }}</span></h6>
+                    {% elif 'tag' in request.path %}
+                        <h6 class="fw-bold fs-1 text-200 my-3">Все записи, отмеченные тегом <span class="text-primary">{{ tag.name }}</span></h6>
+                    {% endif %}
+
+                    <!-- Блок фильтрации -->
+                    <div class="mb-3">
+                        <form action="{% url 'filter_posts' %}" method="get" class="row g-3">
+                            <div class="col-md-6">
+                                <label for="category" class="form-label">Категория</label>
+                                <select name="category" id="category" class="form-select">
+                                    <option value="">Все категории</option>
+                                    {% for category in categories %}
+                                        <option value="{{ category.id }}" {% if category.id == selected_category %}selected{% endif %}>{{ category.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="tag" class="form-label">Тег</label>
+                                <select name="tag" id="tag" class="form-select">
+                                    <option value="">Все теги</option>
+                                    {% for tag in tags %}
+                                        <option value="{{ tag.id }}" {% if tag.id == selected_tag %}selected{% endif %}>{{ tag.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary">Применить фильтр</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="post-feed">
+                        {% for post in posts %}
+                            <div class="post-item card mb-4">
+                                <div class="card-body">
+                                    <div class="post-header d-flex justify-content-between">
+                                        <a href=""><span class="text-muted">{{ post.category }}</span></a>
+                                        {% if request.user.profile.id == post.owner.id %}
+                                            <span class="post-actions">
+                                                <a href="{% url 'blog:update-post' post.id %}" class="text-muted"><i>редактировать</i></a>
+                                                <a href="{% url 'blog:delete-post' post.id %}" class="text-muted"><i>удалить</i></a>
+                                            </span>
+                                        {% else %}
+                                            <span class="text-muted">{{ post.published }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="post-content">
+                                        <h5 class="card-title">{{ post.title }}</h5>
+                                        <div class="col-md-12">
+                                            <p class="card-text text-justify">{{ post.text|safe|truncatewords:"50" }}</p>
+                                        </div>
+                                        <div class="text-end">
+                                            <a href="{% url 'blog:post' post.slug %}" class="btn btn-link">Читать</a>
+                                        </div>
+                                    </div>
+                                    <div class="post-footer">
+                                        {% include 'blog/post_footer.html' %}
+                                    </div>
+
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="my-4">
+                        {% include 'pagination.html' with queryset=posts custom_range=custom_range %}
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</section>
+{% endblock content %}

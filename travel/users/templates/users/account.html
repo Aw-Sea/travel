@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section>
+    <main class="mt-5 mb-5">
+        <div class="container">
+            <div class="row">
+                <!-- Окошко профиля -->
+                <div class="col-md-4">
+                    <div class="card mb-4">
+                        <div class="card-body text-center">
+                            <img src="{{ profile.image.url }}" alt="profile" class="rounded-circle img-fluid" style="width: 150px;">
+                            <h5 class="mt-3">{{ profile.name }}</h5>
+                            <div class="profile_button mt-3">
+                                <a href="{% url 'edit-account' %}" class="btn btn-primary btn-sm">Редактировать профиль</a>
+                                <a href="{% url 'blog:my-blog' %}" class="btn btn-secondary btn-sm">Мой блог</a>
+                            </div>
+                            <hr>
+                            <div class="text-center">{% include 'socials.html' %}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Полная информация -->
+                <div class="col-md-8">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h6 class="card-title">Профиль пользователя</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Город</h6>
+                                    <p>{{ profile.city }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Профессия</h6>
+                                    <p>{{ profile.profession }}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h6>О себе</h6>
+                                    <p>{{ profile.about }}</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <a href="{% url 'create-interest' %}" class="btn btn-success btn-sm">Добавить интерес</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Интересы -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h6 class="card-title">Интересы</h6>
+                            {% for interest in profile.interest_set.all %}
+                                <div class="profile_inter mb-3">
+                                    <h6><a href="{% url 'interest' interest.slug %}">{{ interest.name }}</a></h6>
+                                    <p>{{ interest.description }}</p>
+                                    <div>
+                                        <a href="{% url 'update-interest' interest.slug %}" class="btn btn-primary btn-sm">Редактировать</a>
+                                        <a href="{% url 'delete-interest' interest.slug %}" class="btn btn-danger btn-sm">Удалить</a>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Друзья -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h6 class="card-title">Друзья</h6>
+                            <div>{% include 'users/friends.html' %}</div>
+                            <div>{% include 'pagination.html' with queryset=profiles custom_range=custom_range %}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</section>
+
+{% endblock %}

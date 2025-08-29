@@ -1,0 +1,45 @@
+{% if queryset.has_other_pages %}
+    <nav aria-label="Page navigation example">
+        <ul class="pagination justify-content-center">
+            {% if queryset.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ queryset.previous_page_number }}" data-page="{{ queryset.previous_page_number }}">
+                        <span aria-hidden="true">&laquo;</span> Предыдущая
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                        <span aria-hidden="true">&laquo;</span> Предыдущая
+                    </a>
+                </li>
+            {% endif %}
+
+            {% for page in custom_range %}
+                {% if page == queryset.number %}
+                    <li class="page-item active" aria-current="page">
+                        <a class="page-link" href="?page={{ page }}" data-page="{{ page }}">{{ page }}</a>
+                    </li>
+                {% else %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page }}" data-page="{{ page }}">{{ page }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+            {% if queryset.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ queryset.next_page_number }}" data-page="{{ queryset.next_page_number }}">
+                        Следующая <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                        Следующая <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endif %}

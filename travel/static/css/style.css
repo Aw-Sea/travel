@@ -1,0 +1,255 @@
+
+
+    body {
+        margin: 20px auto !important;
+        width: 85%;
+        }
+
+.navbar-brand {
+    padding-left: 25px;
+        FONT-SIZE: 25px;
+}
+
+main {
+
+   color: #1b263b;
+   }
+
+    .logo {
+        text-align: center;
+    }
+
+    .logo img {
+        border-radius: 15px;
+    }
+
+
+.text-justify {
+    text-align: justify;
+}
+
+/* styles.css */
+.card-bg {
+    background-color: #f8f9fa; /* Цвет фона */
+    border: 1px solid #dee2e6; /* Цвет рамки */
+    border-radius: 0.25rem; /* Скругление углов */
+    padding: 1rem; /* Внутренний отступ */
+}
+
+.comment-card {
+    background-color: #f8f9fa; /* Цвет фона */
+    border: 1px solid #dee2e6; /* Цвет рамки */
+    border-radius: 0.25rem; /* Скругление углов */
+    padding: 1rem; /* Внутренний отступ */
+    margin-bottom: 1rem; /* Отступ снизу */
+}
+
+
+
+
+/* футер */
+    footer {
+        background-color: #0d1b2a;
+        color: white;
+        padding: 14px 20px;
+    }
+
+    footer a {
+        text-decoration: none;
+        color: white;
+    }
+
+
+/* профиль */
+    .profile-container {
+        display: flex;
+
+        gap: 20px; /* Расстояние между блоками */
+    }
+
+    .mini_profile {
+
+        width: 20%;
+        border: 1px solid #ccc;
+        padding: 20px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-info {
+
+        width: 80%;
+        border: 1px solid #ccc;
+        padding: 20px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .social-icon {
+        width: 32px; /* Размер иконки */
+        height: 32px;
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+
+    .socials a:hover .social-icon {
+        opacity: 0.7; /* Эффект при наведении */
+    }
+
+
+/* styles.css */
+
+
+/* категории  */
+        .categories-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .category-item {
+            text-align: center;
+        }
+        .category-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .category-name {
+            margin-top: 10px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+/* главная */
+.hero-section {
+    background: url('/static/image/logo1.jpg') no-repeat center center;
+    background-size: cover;
+    position: relative;
+    color: #fff;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text-container {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+}
+
+.btn-lg {
+    padding: 0.5rem 1rem;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    border-radius: 0.3rem;
+}
+
+.user-card, .category-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    transition: transform 0.2s;
+    overflow: hidden;
+}
+
+.user-card:hover, .category-card:hover {
+    transform: scale(1.05);
+}
+
+.user-card .card-link, .category-card .card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.user-card .card-img-top, .category-card .card-img-top {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.user-card .card-body, .category-card .card-body {
+    padding: 1rem;
+}
+
+.user-card .user-name, .category-card .category-name {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.user-card .user-post-count {
+    font-size: 14px;
+    color: #777;
+}
+
+.post-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    transition: transform 0.2s;
+    overflow: hidden;
+}
+
+.post-card:hover {
+    transform: scale(1.05);
+}
+
+.post-card .card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.post-card .card-img-top {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.post-card .card-body {
+    padding: 1rem;
+}
+
+.post-card .post-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.post-card .post-description {
+    font-size: 14px;
+    color: #777;
+}
+
+/* тег */
+.dark-tag {
+
+    color: #000000;
+    text-decoration: none;
+}
+
+.text-tit {
+    font-size: 14px !important; /* Уменьшаем размер шрифта */
+}

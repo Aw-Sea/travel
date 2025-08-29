@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+
+    /* Стили для горизонтального выравнивания */
+.horizontal-profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.horizontal-profiles .card {
+    flex: 1 1 calc(33.333% - 15px); /* Распределение на 3 колонки с учетом отступов */
+    min-width: 300px; /* Минимальная ширина карточки */
+}
+
+@media (max-width: 992px) {
+    .horizontal-profiles .card {
+        flex: 1 1 calc(50% - 15px); /* Распределение на 2 колонки на средних экранах */
+    }
+}
+
+@media (max-width: 768px) {
+    .horizontal-profiles .card {
+        flex: 1 1 100%; /* Одна колонка на маленьких экранах */
+    }
+}
+</style>
+
+
+
+
+    <section class="search-section">
+        <!--  поле поиска -->
+        <div class="container">
+            <h2 class="text-center mb-4">Поиск по профилям</h2>
+            <form class="input-group" action="{% url 'profiles' %}" method="get">
+                <input class="form-control"
+                       type="text"
+                       name="search_query"
+                       value="{{ search_query }}"
+                       id="formInput#search"
+                       placeholder="Поиск по именам, интересам и тексту 'Обо мне'"
+                       aria-label="search"/>
+                <button class="btn btn-primary" type="submit">Найти</button>
+            </form>
+        </div>
+    </section>
+<br>
+    <!--  вывод результата поиска -->
+    <section class="profiles-section">
+        <div class="container">
+            <div class="horizontal-profiles">
+                {% for profile in profiles %}
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <p class="mb-0">{{ profile.profession }}</p>
+                                <h6 class="mb-0"><span class="badge bg-primary">{{ profile.city }}</span></h6>
+                            </div>
+                            <h5 class="card-title">{{ profile.name }}</h5>
+                            <div class="profile-image-wrapper text-center mb-3">
+                                <a href="{% url 'user-profile' profile.username %}">
+                                    <img src="{{ profile.image.url }}" alt="profile" class="rounded-circle" style="width: 100px; height: 100px; object-fit: cover;">
+                                </a>
+                            </div>
+                            <p class="card-text">{{ profile.summary }}</p>
+                            <div class="d-flex justify-content-between">
+                                <!-- подписка -->
+                                <form action="{% url 'follow-unfollow' profile.username %}" method="POST">
+                                    {% csrf_token %}
+                                    {% if profile in user.profile.follows.all %}
+                                        <button class="btn btn-danger rounded-pill btn-sm"
+                                                name="follow"
+                                                value="unfollow"
+                                                type="submit">Отписаться</button>
+                                    {% else %}
+                                        <button class="btn btn-warning rounded-pill btn-sm"
+                                                name="follow"
+                                                value="follow"
+                                                type="submit">Подписаться</button>
+                                    {% endif %}
+                                </form>
+                                <!-- написать сообщение-->
+                                <a href="{% url 'create-message' profile.username %}" class="btn btn-primary rounded-pill btn-sm">Сообщение</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <br>
+            {% include 'pagination.html' with queryset=profiles custom_range=custom_range %}
+        </div>
+    </section>
+
+
+{% endblock content %}

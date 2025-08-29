@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Traveler! Платформа впечатлений!</title>
+
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'bootstrap-icons/font/bootstrap-icons.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?{% now 'U' %}">
+    <link id="theme-link" rel="stylesheet" href="{% static 'css/light-theme.css' %}?{% now 'U' %}">
+
+
+    <!-- Froala Editor CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/froala-editor@latest/css/froala_editor.pkgd.min.css" rel="stylesheet" type="text/css" />
+
+
+
+
+</head>
+
+
+
+
+<body>     <main>
+       <!-- Верхнее меню -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light-new">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'landing' %}">TRAVELER</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+
+                </ul>
+                <form class="d-flex me-2" action="{% url 'blog:search' %}" method="get">
+                    <input class="form-control me-2" type="search" placeholder="Поиск" aria-label="Поиск" name="q">
+                    <button class="btn btn-outline-success" type="submit">Поиск</button>
+                </form>
+                <ul class="navbar-nav">
+                    {% if user.is_authenticated %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'notifications' %}">
+                        Уведомления
+                        <span id="notification-counter" class="badge badge-danger"></span>
+                    </a>
+                </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'inbox' %}">Сообщения</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'account' %}">Аккаунт</a>
+                        </li>
+                        <li class="nav-item">
+                            <form action="{% url 'logout' %}" method="post" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-link nav-link">Выйти</button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'register' %}">Регистрация</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'login' %}">Вход</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Боковое меню и основной блок с контентом -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Боковое меню -->
+            <div class="col-md-3 col-lg-2 d-md-block bg-light-new sidebar">
+                <div class="d-flex flex-column flex-shrink-0 p-3 bg-light-new" style="width: 100%;">
+
+                    <hr>
+                    <ul class="nav nav-pills flex-column mb-auto">
+                    <li class="nav-item">
+                        <a href="{% url 'blog:my-blog' %}" class="nav-link link-dark">Блог</a>
+                    </li>
+                        <li class="nav-item">
+                            <a href="{% url 'profiles' %}" class="nav-link link-dark">
+                                Пользователи
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'blog:friends' %}" class="nav-link link-dark">
+                                Подписки
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'blog:recommended_posts' %}" class="nav-link link-dark">
+                                Рекомендации
+                            </a>
+                        </li>
+                    </ul>
+                    <hr>
+                    <!-- Переключение темы -->
+    <div class="container">
+        <button id="theme-toggle" class="btn btn-primary">Сменить тему</button>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script>
+    $(document).ready(function() {
+        // Проверяем, есть ли сохраненная тема
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            $('#theme-link').attr('href', savedTheme + '?{% now 'U' %}');
+        }
+
+        $('#theme-toggle').click(function() {
+            var currentTheme = $('#theme-link').attr('href');
+            var newTheme = currentTheme.includes('light-theme.css') ? '{% static 'css/dark-theme.css' %}?{% now 'U' %}' : '{% static 'css/light-theme.css' %}?{% now 'U' %}';
+            $('#theme-link').attr('href', newTheme);
+            // Сохраняем новую тему в localStorage
+            localStorage.setItem('theme', newTheme);
+        });
+    });
+</script>
+                </div>
+            </div>
+
+            <!-- Основной блок с контентом -->
+            <div class="col-md-9 col-lg-10 ms-sm-auto px-md-4">
+                <div class="container mt-4">
+
+
+                               {% if messages %}
+                {% for message in messages %}
+                    <div class="alert {{ message.tags }} alert-dismissible col-5"  role="alert"  id="alert">
+                        <strong>{{ message }}</strong>
+                        <button type="button"  class="btn-close"  data-bs-dismiss="alert"  aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+                    {% block content %}
+                    <!-- Здесь будет ваш основной контент -->
+                    {% endblock %}
+                </div>
+            </div>
+        </div>
+    </div>
+ </main>
+
+<!-- ФУТЕР-->
+<footer class="py-4 bg-black bg-light-new text-white">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <!-- Название сайта -->
+        <div class="text-center text-md-left mb-3 mb-md-0">
+            <h4>Traveler</h4>
+            <p>Сообщество увлеченных путешествиями людей</p>
+        </div>
+
+            <div class="text-center mb-3 mb-md-0">
+                <ul class="list-inline mb-0">
+                    <li class="list-inline-item">
+                        <a href="#" class="btn btn-outline-light btn-social">
+                            <i class="bi bi-badge-vr"></i>
+                        </a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="#" class="btn btn-outline-light btn-social">
+                            <i class="bi bi-telegram"></i>
+                        </a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="#" class="btn btn-outline-light btn-social">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="#" class="btn btn-outline-light btn-social">
+                            <i class="bi bi-rss"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+
+        <!-- Полезные ссылки и тех поддержка -->
+        <div class="text-center text-md-right">
+            <ul class="list-inline mb-0">
+                <li class="list-inline-item"><a href="{% url 'about' %}" class="text-white">О нас</a></li>
+                <li class="list-inline-item"><a href="{% url 'terms' %}" class="text-white">Условия использования</a></li>
+                <li class="list-inline-item"><a href="{% url 'privacy' %}" class="text-white">Политика конфиденциальности</a></li>
+                <li class="list-inline-item"><a href="{% url 'sitemap' %}" class="text-white">Карта сайта</a></li>
+                <li class="list-inline-item"><a href="{% url 'support' %}" class="text-white">Техподдержка</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Копирайт и платформа -->
+    <div class="container mt-3">
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <p>&copy; 2024 Traveler. Все права защищены.</p>
+
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Froala Editor JS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/froala-editor@latest/js/froala_editor.pkgd.min.js"></script>
+
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+
+    <script>
+        $(document).ready(function() {
+            // Запрос на получение количества непрочитанных уведомлений
+            function updateNotificationCounter() {
+                $.ajax({
+                    url: "{% url 'notifications_unread_count' %}",
+                    method: "GET",
+                    success: function(data) {
+                        if (data.unread_count > 0) {
+                            $("#notification-counter").text(data.unread_count).show();
+                        } else {
+                            $("#notification-counter").hide();
+                        }
+                    }
+                });
+            }
+            // Обновление счетчика при загрузке страницы
+            updateNotificationCounter();
+
+            // Отметка уведомлений как прочитанных при загрузке страницы с уведомлениями
+            if (window.location.pathname === "{% url 'notifications' %}") {
+                $.ajax({
+                    url: "{% url 'mark_notifications_as_read' %}",
+                    method: "POST",
+                    headers: { 'X-CSRFToken': '{{ csrf_token }}' },
+                    success: function() {
+                        updateNotificationCounter();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
